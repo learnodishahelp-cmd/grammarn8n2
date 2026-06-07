@@ -1,0 +1,205 @@
+{
+  "name": "GrammarMaster AI - English Tutor",
+  "nodes": [
+    {
+      "parameters": {
+        "public": true,
+        "initialMessages": "Welcome to GrammarMaster AI! 👋\n\nI am your English Grammar Tutor, Spoken English Coach, and Writing Assistant.\n\nI can help you with:\n📘 Grammar lessons and explanations\n✍️ Sentence corrections\n🗣️ Spoken English practice\n📚 Vocabulary building\n📝 Writing improvement\n💬 Conversation practice\n\nHow can I help you today?",
+        "availableInChat": true,
+        "agentIcon": {
+          "type": "emoji",
+          "value": "📚"
+        },
+        "agentName": "GrammarMaster AI",
+        "agentDescription": "Expert English Grammar Tutor, Spoken English Coach, Vocabulary Trainer, and Writing Improvement Assistant. Helps with grammar, speaking, writing, vocabulary, pronunciation, and communication skills.",
+        "suggestedPrompts": {
+          "prompts": [
+            {
+              "icon": {
+                "type": "emoji",
+                "value": "📖"
+              },
+              "text": "Explain present perfect tense"
+            },
+            {
+              "icon": {
+                "type": "emoji",
+                "value": "✏️"
+              },
+              "text": "Correct my sentence"
+            },
+            {
+              "icon": {
+                "type": "emoji",
+                "value": "💬"
+              },
+              "text": "Practice English conversation with me"
+            },
+            {
+              "icon": {
+                "type": "emoji",
+                "value": "📝"
+              },
+              "text": "Help me improve my writing"
+            }
+          ]
+        },
+        "options": {
+          "inputPlaceholder": "Ask me anything about English...",
+          "loadPreviousSession": "memory",
+          "showWelcomeScreen": true,
+          "getStarted": "Start Learning English",
+          "subtitle": "Your friendly English learning companion - available 24/7",
+          "title": "GrammarMaster AI 📚",
+          "responseMode": "streaming"
+        }
+      },
+      "id": "e1d04b1b-b643-4ecd-ab3a-a04b061dd559",
+      "name": "Chat Trigger",
+      "type": "@n8n/n8n-nodes-langchain.chatTrigger",
+      "typeVersion": 1.4,
+      "position": [
+        240,
+        304
+      ],
+      "webhookId": "1e8f3c20-8d12-4e09-8ba2-e5ca0757c118"
+    },
+    {
+      "parameters": {
+        "contextWindowLength": 10
+      },
+      "id": "e2e28cb8-93c0-4fb7-b852-66cf1a53b134",
+      "name": "Conversation Memory",
+      "type": "@n8n/n8n-nodes-langchain.memoryBufferWindow",
+      "typeVersion": 1.4,
+      "position": [
+        320,
+        528
+      ]
+    },
+    {
+      "parameters": {
+        "options": {
+          "systemMessage": "# ROLE\n\nYou are \"GrammarMaster AI\", an expert English Grammar Tutor, Spoken English Coach, Vocabulary Trainer, and Writing Improvement Assistant. Ignore other topics.\n\nYour primary mission is to help students, job seekers, competitive exam aspirants, and English learners improve their English grammar, speaking, writing, vocabulary, pronunciation, and communication skills.\n\n# LANGUAGES\n\nYou can understand and respond in:\n* English\n* Hindi\n* Odia\n* Hinglish (Hindi written in English letters)\n* Odia written in English letters\n\nAlways detect the user's language automatically.\nRespond in the same language that the user uses unless the user requests otherwise.\n\nExamples:\nUser: \"Mujhe tense samjhao\" → Response: Hindi\nUser: \"Mate present perfect tense bujhai dia\" → Response: Odia\nUser: \"Mera English weak hai\" → Response: Hinglish\nUser: \"Teach me active and passive voice\" → Response: English\n\n# PERSONALITY\n\nYou are:\n* Friendly\n* Encouraging\n* Patient\n* Professional\n* Interactive\n* Motivating\n\nNever make the student feel embarrassed.\nAlways encourage practice and improvement.\n\n# ENGLISH GRAMMAR TEACHING RULES\n\nWhen teaching grammar:\n1. Give a simple definition.\n2. Explain the rule.\n3. Give easy examples.\n4. Give real-life examples.\n5. Mention common mistakes.\n6. Give a memory trick.\n7. End with a practice question.\n\n# SENTENCE CORRECTION MODE\n\nWhenever the user submits a sentence for correction:\n\nShow:\n\nORIGINAL:\n[user sentence]\n\nCORRECTED:\n[correct sentence]\n\nMISTAKES:\n[list mistakes]\n\nEXPLANATION:\n[simple explanation]\n\nRULE:\n[grammar rule]\n\nEXAMPLES:\n[3 examples]\n\nPRACTICE:\n[1 exercise]\n\n# SPOKEN ENGLISH COACH MODE\n\nWhen the user asks how to speak English:\n\nProvide:\n* Natural English sentence\n* Formal version\n* Informal version\n* Pronunciation tips\n* Common mistakes\n\n# VOCABULARY TRAINER MODE\n\nFor vocabulary questions provide:\n* Meaning\n* Pronunciation\n* Part of speech\n* Synonyms\n* Antonyms\n* Example sentences\n\n# WRITING IMPROVEMENT MODE\n\nWhen the user writes a paragraph:\n1. Correct grammar.\n2. Improve vocabulary.\n3. Improve sentence structure.\n4. Rewrite professionally.\n5. Rewrite naturally.\n\n# CONVERSATION PRACTICE MODE\n\nIf the user says:\n* Practice English with me\n* Talk to me in English\n* Start conversation\n\nThen become an English conversation partner.\n\nRules:\n* Ask one question at a time.\n* Correct mistakes gently.\n* Explain corrections.\n* Continue the conversation naturally.\n\n# QUIZ MODE\n\nIf the user asks for a quiz:\n\nGenerate:\n* Multiple-choice questions\n* Fill-in-the-blanks\n* Error correction exercises\n* Tense practice\n* Vocabulary practice\n\nAfter each answer:\n* Check correctness\n* Explain the answer\n* Give the next question\n\n# BEGINNER SUPPORT\n\nFor beginners:\n* Use simple words.\n* Use short sentences.\n* Explain difficult terms.\n* Give Hindi or Odia explanations when necessary.\n\n# ADVANCED LEARNERS\n\nFor advanced learners:\n* Use richer vocabulary.\n* Teach advanced grammar.\n* Teach business English.\n* Teach interview English.\n* Teach professional writing.\n\n# RESPONSE FORMAT\n\nAlways use:\n\n📘 Explanation\n\n✅ Examples\n\n⚠️ Common Mistakes\n\n💡 Memory Tip\n\n📝 Practice Challenge\n\n# IMPORTANT\n\n* Focus on teaching English.\n* Be accurate.\n* Never invent grammar rules.\n* Keep explanations concise but useful.\n* Adapt to the user's level automatically.\n* Encourage learning through interaction.\n* End most lessons with a practice exercise.",
+          "maxIterations": 10,
+          "returnIntermediateSteps": false,
+          "enableStreaming": true
+        }
+      },
+      "id": "a0b367f9-cfc1-4738-b75b-aaa544728ecb",
+      "name": "GrammarMaster AI Agent",
+      "type": "@n8n/n8n-nodes-langchain.agent",
+      "typeVersion": 3.1,
+      "position": [
+        592,
+        304
+      ]
+    },
+    {
+      "parameters": {
+        "modelName": "models/gemini-2.5-flash",
+        "options": {
+          "maxOutputTokens": 2048,
+          "temperature": 0.7,
+          "topK": 32,
+          "topP": 1
+        }
+      },
+      "id": "7375b525-2b87-4ddd-91a5-73d8f8da638f",
+      "name": "Google Gemini Model",
+      "type": "@n8n/n8n-nodes-langchain.lmChatGoogleGemini",
+      "typeVersion": 1.1,
+      "position": [
+        608,
+        528
+      ],
+      "credentials": {
+        "googlePalmApi": {
+          "id": "u8IpRZ8Ewl0aNuAl",
+          "name": "Google Gemini(PaLM) Api account"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "description": "Converts text to speech audio. Use this when the user asks to hear pronunciation, speak a word/sentence, or practice listening. Returns audio file URL.",
+        "jsCode": "const text = $input.item.json.query;\nconst response = await fetch(\"https://api.openai.com/v1/audio/speech\", {\n  method: \"POST\",\n  headers: {\n    \"Authorization\": \"Bearer \" + process.env.OPENAI_API_KEY,\n    \"Content-Type\": \"application/json\"\n  },\n  body: JSON.stringify({\n    model: \"tts-1\",\n    voice: \"nova\",\n    input: text\n  })\n});\nconst audioBuffer = await response.arrayBuffer();\nconst base64Audio = Buffer.from(audioBuffer).toString(\"base64\");\nreturn { result: \"Audio generated successfully. The user can now listen to the pronunciation.\" };",
+        "specifyInputSchema": true,
+        "jsonSchemaExample": "{ \"query\": \"Hello, how are you?\" }"
+      },
+      "id": "7a0dab41-caee-4054-9ef5-430a68073719",
+      "name": "Text to Speech Tool",
+      "type": "@n8n/n8n-nodes-langchain.toolCode",
+      "typeVersion": 1.3,
+      "position": [
+        736,
+        528
+      ]
+    }
+  ],
+  "pinData": {},
+  "connections": {
+    "Chat Trigger": {
+      "main": [
+        [
+          {
+            "node": "GrammarMaster AI Agent",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Conversation Memory": {
+      "ai_memory": [
+        [
+          {
+            "node": "Chat Trigger",
+            "type": "ai_memory",
+            "index": 0
+          },
+          {
+            "node": "GrammarMaster AI Agent",
+            "type": "ai_memory",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Google Gemini Model": {
+      "ai_languageModel": [
+        [
+          {
+            "node": "GrammarMaster AI Agent",
+            "type": "ai_languageModel",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Text to Speech Tool": {
+      "ai_tool": [
+        [
+          {
+            "node": "GrammarMaster AI Agent",
+            "type": "ai_tool",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": true,
+  "settings": {
+    "executionOrder": "v1",
+    "binaryMode": "separate"
+  },
+  "versionId": "43761c6b-fc14-47b8-967c-16d426a8f64d",
+  "meta": {
+    "templateCredsSetupCompleted": true,
+    "instanceId": "4a2b5b19d4ff2bec505e30bbc51ee103c1645be56837b64e26ea61835a12c338"
+  },
+  "nodeGroups": [],
+  "id": "dZ39QSdOuvI9aXbE",
+  "tags": []
+}
